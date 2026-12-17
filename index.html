@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Gudrun Goodies – Den islandske café i hjertet af København. All-day brunch, hjemmelavede kager, veganske retter og islandsk hygge.">
+  <meta name="robots" content="noindex">
+  <title>Gudrun Goodies | The Icelandic Café</title>
+
+  <!-- fonts (lora + kinesisk fallback så tegnene ikke ligner firkanter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- bootstrap 5 - redder vores liv på grid -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <link rel="stylesheet" href="style.css?v=6">
+</head>
+<body data-bs-offset="90">
+
+<!-- top bar med adresse og åbningstider -->
+<div class="top-bar text-center py-2 px-3">
+  <span data-i18n="utility.address">Sankt Peders Stræde 35, 1453 København K</span>
+  <span class="mx-2 d-none d-sm-inline">|</span>
+  <span class="d-block d-sm-inline" data-i18n="utility.hours">Åben hver dag fra kl. 09:00</span>
+</div>
+
+<!-- navbar (klistrer til toppen ligesom glasur på en klejne) -->
+<header class="sticky-top">
+  <nav class="navbar navbar-expand-lg my-navbar" id="topNav" aria-label="Hovedmenu">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 py-0 logo-text" href="#home">
+        <img
+                src="logo.png"
+                alt="Gudrun Goodies Logo"
+                class="logo-img"
+                width="68"
+                height="68">
+        <div>
+          <span class="d-block">Gudrun Goodies</span>
+          <span class="sub-logo d-block" data-i18n="brand.subtitle">The Icelandic Café</span>
+        </div>
+      </a>
+
+      <!-- desktop links (på mobil bruger vi bundmenuen så tommelfingeren ikke får krampe) -->
+      <div class="collapse navbar-collapse d-none d-lg-flex" id="navbarNav">
+        <ul class="navbar-nav mx-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item">
+            <a class="nav-link active" href="#home" data-i18n="nav.home">Forside</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#about" data-i18n="nav.about">Om Os</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#menu" data-i18n="nav.menu">Menu</a>
+          </li>
+          <li class="nav-item">
+            <!-- alberte: catering er lavet om til popup nu så vi ikke skal bruge ekstra side -->
+            <button type="button" class="nav-link nav-modal-btn" data-bs-toggle="modal" data-bs-target="#catPopup" data-i18n="nav.catering">Catering</button>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#location" data-i18n="nav.location">Find Os</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- sprogknapper (ja vi har 4 sprog, mr. worldwide) -->
+      <div class="d-flex align-items-center ms-auto">
+        <div class="lang-box" role="group" aria-label="Vælg sprog">
+          <button type="button" class="lang-knap active" data-lang="da" aria-pressed="true">DA</button>
+          <button type="button" class="lang-knap" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-knap" data-lang="is" aria-pressed="false">IS</button>
+          <button type="button" class="lang-knap" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <!-- hero med lokal video (endelig væk med youtube reklamer) -->
+  <section id="home" class="hero-sec d-flex align-items-center">
+    <div class="video-wrap">
+      <video
+              class="bg-vid"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="auto"
+              poster="frontview.jpg">
+        <source src="herovideo.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <div class="vid-dark"></div>
+
+    <div class="container hero-text text-center text-lg-start py-5">
+      <div class="row">
+        <div class="col-lg-8 col-xl-7">
+          <p class="mini-title hero-mini" data-i18n="hero.eyebrow">Latinerkvarteret · København</p>
+          <h1 class="big-title hero-big mb-4" data-i18n="hero.title">Autentisk islandsk varme i hjertet af København</h1>
+          <p class="main-text hero-sub mb-4" data-i18n="hero.lead">
+            Nyd vores all-day brunch, traditionelle islandske klejner, skyrkage og veganske favoritter – lavet fra bunden med kærlighed.
+          </p>
+          <div class="d-flex flex-column flex-sm-row justify-content-center justify-content-lg-start gap-3 hero-btns">
+            <a href="#menu" class="btn btn-blue btn-lg" data-i18n="hero.ctaMenu">Udforsk Menuen</a>
+            <button type="button" class="btn btn-cream-outline btn-lg" data-bs-toggle="modal" data-bs-target="#bookPopup" data-i18n="location.bookTable">Bestil Bord</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- om os -->
+  <section id="about" class="about-sec sec-pad">
+    <div class="container">
+      <div class="row align-items-center g-5 mb-5 pb-lg-4">
+        <div class="col-lg-6 order-2 order-lg-1">
+          <img
+                  src="frontview.jpg"
+                  alt="Gudrun Goodies café facade og stemning på Sankt Peders Stræde"
+                  class="img-fluid cafe-pic half-pic"
+                  width="800"
+                  height="600">
+        </div>
+        <div class="col-lg-6 order-1 order-lg-2">
+          <p class="mini-title" data-i18n="about.eyebrow">Vores Historie</p>
+          <h2 class="sec-title mb-4" data-i18n="about.title">Kom for smagen, bliv for varmen</h2>
+          <p class="main-text mb-3" data-i18n="about.p1">
+            Midt i Sankt Peders Stræde bringer Gudrun Goodies et stykke af Island til København. Vi er en hyggelig, familiedrevet café, hvor traditionelle opskrifter møder moderne københavnsk cafékultur.
+          </p>
+          <p class="main-text mb-0" data-i18n="about.p2">
+            Uanset om du kigger forbi til en langsom søndagsbrunch, en rygende varm islandsk lammesuppe eller en friskbagt klejne til eftermiddagskaffen, er du altid velkommen hos os.
+          </p>
+        </div>
+      </div>
+
+      <!-- alberte: tjek lige om vegandish billedet skal skiftes ud senere -->
+      <div class="row align-items-center g-5 pt-lg-3">
+        <div class="col-lg-6">
+          <p class="mini-title" data-i18n="food.eyebrow">Vores Køkken</p>
+          <h2 class="sec-title mb-4" data-i18n="food.title">Frisklavet hver dag – også vegansk &amp; glutenfrit</h2>
+          <p class="main-text mb-4" data-i18n="food.p1">
+            Fra islandsk rugbrød og cremet skyrkage til vores populære veganske græskarsuppe og glutenfri sandwichmuligheder – vi har skabt et menukort, hvor alle ved bordet kan spise med.
+          </p>
+          <div class="hero-btns">
+            <a href="#menu" class="btn btn-blue" data-i18n="food.cta">Se Hele Menukortet</a>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <img
+                  src="vegandish.jpg"
+                  alt="Frisklavet vegansk ret hos Gudrun Goodies"
+                  class="img-fluid cafe-pic half-pic"
+                  width="800"
+                  height="600">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- menu + flydende google reviews i siderne (pas på, de bider ikke) -->
+  <section id="menu" class="menu-sec sec-pad">
+
+    <!-- reviews venstre (kun desktop) -->
+    <aside id="revLeft1" class="rev-card rev-left-1" aria-live="polite">
+      <div class="rev-top">
+        <span class="g-icon">G</span>
+        <div class="rev-info">
+          <span class="rev-name"></span>
+          <span class="rev-date"></span>
+        </div>
+      </div>
+      <div class="rev-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="rev-txt mb-0"></p>
+    </aside>
+
+    <aside id="revLeft2" class="rev-card rev-left-2" aria-live="polite">
+      <div class="rev-top">
+        <span class="g-icon">G</span>
+        <div class="rev-info">
+          <span class="rev-name"></span>
+          <span class="rev-date"></span>
+        </div>
+      </div>
+      <div class="rev-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="rev-txt mb-0"></p>
+    </aside>
+
+    <aside id="revLeft3" class="rev-card rev-left-3" aria-live="polite">
+      <div class="rev-top">
+        <span class="g-icon">G</span>
+        <div class="rev-info">
+          <span class="rev-name"></span>
+          <span class="rev-date"></span>
+        </div>
+      </div>
+      <div class="rev-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="rev-txt mb-0"></p>
+    </aside>
+
+    <!-- reviews højre (kun desktop) -->
+    <aside id="revRight1" class="rev-card rev-right-1" aria-live="polite">
+      <div class="rev-top">
+        <span class="g-icon">G</span>
+        <div class="rev-info">
+          <span class="rev-name"></span>
+          <span class="rev-date"></span>
+        </div>
+      </div>
+      <div class="rev-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="rev-txt mb-0"></p>
+    </aside>
+
+    <aside id="revRight2" class="rev-card rev-right-2" aria-live="polite">
+      <div class="rev-top">
+        <span class="g-icon">G</span>
+        <div class="rev-info">
+          <span class="rev-name"></span>
+          <span class="rev-date"></span>
+        </div>
+      </div>
+      <div class="rev-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="rev-txt mb-0"></p>
+    </aside>
+
+    <aside id="revRight3" class="rev-card rev-right-3" aria-live="polite">
+      <div class="rev-top">
+        <span class="g-icon">G</span>
+        <div class="rev-info">
+          <span class="rev-name"></span>
+          <span class="rev-date"></span>
+        </div>
+      </div>
+      <div class="rev-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="rev-txt mb-0"></p>
+    </aside>
+
+    <div class="container position-relative">
+      <div class="text-center mx-auto menu-top mb-5">
+        <p class="mini-title" data-i18n="menu.eyebrow">Frisk fra køkkenet</p>
+        <h2 class="sec-title mb-3" data-i18n="menu.title">Vores Menu</h2>
+        <p class="main-text mb-2" data-i18n="menu.subtitle">
+          Serveres hele dagen i caféen på Sankt Peders Stræde eller som takeaway.
+        </p>
+        <p class="zoom-tip mb-0" data-i18n="menu.zoomHint">
+          Klik på et menukort for at forstørre og bladre
+        </p>
+      </div>
+
+      <!-- 3 menukort -->
+      <div class="menu-grid mx-auto">
+        <div class="row g-4 justify-content-center align-items-stretch">
+          <div class="col-12 col-md-4">
+            <figure class="menu-box mb-0">
+              <button type="button" class="menu-click" data-menu-index="0" aria-label="Forstør Forside">
+                <img
+                        src="frontmenu.jpg"
+                        alt="Gudrun Goodies Menukort – Forside"
+                        class="img-fluid menu-pic">
+                <span class="zoom-icon">&#128269;</span>
+              </button>
+              <figcaption class="menu-label text-center mt-3" data-i18n="menu.frontCaption">
+                Forside
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <figure class="menu-box mb-0">
+              <button type="button" class="menu-click" data-menu-index="1" aria-label="Forstør Bagside">
+                <img
+                        src="backofmenu.jpg"
+                        alt="Gudrun Goodies Menukort – Bagside"
+                        class="img-fluid menu-pic">
+                <span class="zoom-icon">&#128269;</span>
+              </button>
+              <figcaption class="menu-label text-center mt-3" data-i18n="menu.backCaption">
+                Bagside
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <figure class="menu-box mb-0">
+              <button type="button" class="menu-click" data-menu-index="2" aria-label="Forstør Drikkevarer">
+                <img
+                        src="drinkmenu.jpg"
+                        alt="Gudrun Goodies Drikkekort"
+                        class="img-fluid menu-pic">
+                <span class="zoom-icon">&#128269;</span>
+              </button>
+              <figcaption class="menu-label text-center mt-3" data-i18n="menu.drinkCaption">
+                Drikkevarer
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- catering banner (til sultne kontorfolk) -->
+  <section class="cat-banner sec-pad">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <p class="mini-title" data-i18n="catering.eyebrow">Fester &amp; Firmaarrangementer</p>
+          <h2 class="sec-title mb-3" data-i18n="catering.title">Skal vi stå for maden til dit næste arrangement?</h2>
+          <p class="main-text mb-4" data-i18n="catering.desc">
+            Vi sammensætter skræddersyede brunchbuffeter, sandwichfade og islandske kageborde til både små selskaber, møder og private fejringer.
+          </p>
+          <div class="hero-btns">
+            <button type="button" class="btn btn-blue btn-lg" data-bs-toggle="modal" data-bs-target="#catPopup" data-i18n="catering.cta">
+              Se Catering Menu
+            </button>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <img
+                  src="companypic.jpg"
+                  alt="Catering og firmaarrangementer hos Gudrun Goodies"
+                  class="img-fluid cafe-pic cat-pic">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- find os & åbningstider -->
+  <section id="location" class="find-sec sec-pad">
+    <div class="container">
+      <div class="row g-5 align-items-stretch">
+        <div class="col-lg-5">
+          <div class="hours-box h-100 p-4 p-md-5">
+            <p class="mini-title" data-i18n="location.eyebrow">Besøg Os</p>
+            <h2 class="sec-title mb-4" data-i18n="location.title">Find Os &amp; Åbningstider</h2>
+
+            <div class="mb-4">
+              <h3 class="sub-title mb-2" data-i18n="location.addressTitle">Adresse</h3>
+              <p class="main-text mb-0">
+                Gudrun Goodies – The Icelandic Café<br>
+                Sankt Peders Stræde 35<br>
+                1453 København K
+              </p>
+            </div>
+
+            <div class="mb-4">
+              <h3 class="sub-title mb-2" data-i18n="location.hoursTitle">Åbningstider</h3>
+              <ul class="list-unstyled time-list mb-0">
+                <li>
+                  <span data-i18n="location.monThu">Mandag – Torsdag</span>
+                  <span>09:00 – 18:00</span>
+                </li>
+                <li>
+                  <span data-i18n="location.friSat">Fredag – Lørdag</span>
+                  <span>09:00 – 19:00</span>
+                </li>
+                <li>
+                  <span data-i18n="location.sun">Søndag</span>
+                  <span>09:00 – 16:00</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mb-4">
+              <h3 class="sub-title mb-2" data-i18n="location.contactTitle">Kontakt</h3>
+              <p class="main-text mb-2">
+                <a href="tel:+4523434664" class="my-link py-1 d-inline-block">+45 23 43 46 64</a>
+              </p>
+              <p class="main-text mb-0">
+                <a href="mailto:gudrun66@gmail.com" class="my-link py-1 d-inline-block">gudrun66@gmail.com</a>
+              </p>
+            </div>
+
+            <div class="d-flex flex-column flex-sm-row flex-wrap gap-3 pt-2 hero-btns">
+              <button type="button" class="btn btn-blue" data-bs-toggle="modal" data-bs-target="#bookPopup" data-i18n="location.bookTable">Bestil Bord</button>
+              <button type="button" class="btn btn-dark-outline" data-bs-toggle="modal" data-bs-target="#catPopup" data-i18n="location.cateringLink">Catering</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- google maps så folk ikke farer vild i latinerkvarteret -->
+        <div class="col-lg-7">
+          <div class="map-box h-100">
+            <iframe
+                    src="https://www.google.com/maps?q=Gu%C3%B0r%C3%BAn's%20Goodies,%20Sankt%20Peders%20Str%C3%A6de%2035,%201453%20K%C3%B8benhavn%20K&output=embed"
+                    title="Google Maps – Gudrun Goodies, Sankt Peders Stræde 35, København K"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- footer -->
+<footer class="my-footer py-5">
+  <div class="container">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-4 text-center text-lg-start">
+        <p class="foot-logo mb-1">Gudrun Goodies</p>
+        <p class="foot-txt mb-0" data-i18n="footer.tagline">The Icelandic Café · Sankt Peders Stræde 35, København K</p>
+      </div>
+
+      <div class="col-lg-4 text-center">
+        <ul class="list-inline mb-0 foot-links">
+          <li class="list-inline-item"><a href="#home" data-i18n="nav.home">Forside</a></li>
+          <li class="list-inline-item"><a href="#menu" data-i18n="nav.menu">Menu</a></li>
+          <li class="list-inline-item">
+            <button type="button" class="foot-modal-btn" data-bs-toggle="modal" data-bs-target="#bookPopup" data-i18n="location.bookTable">Bestil Bord</button>
+          </li>
+          <li class="list-inline-item">
+            <button type="button" class="foot-modal-btn" data-bs-toggle="modal" data-bs-target="#catPopup" data-i18n="nav.catering">Catering</button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="col-lg-4 text-center text-lg-end">
+        <div class="foot-some d-flex flex-column align-items-center align-items-lg-end gap-2">
+          <span class="some-label" data-i18n="footer.followUs">Følg os</span>
+          <div class="some-icons d-flex gap-3">
+            <a href="https://www.instagram.com/gudrunsgoodies/" target="_blank" rel="noopener noreferrer" class="some-btn" aria-label="Instagram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+            <a href="https://www.facebook.com/gudrunsgoodies/" target="_blank" rel="noopener noreferrer" class="some-btn" aria-label="Facebook">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+              </svg>
+            </a>
+            <a href="https://www.tiktok.com/@gudrunsgoodies" target="_blank" rel="noopener noreferrer" class="some-btn" aria-label="TikTok">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+              </svg>
+            </a>
+          </div>
+          <p class="foot-txt mb-0 mt-1">&copy; <span id="year">2026</span> Gudrun Goodies</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- bundmenu på mobil (thumb zone - vores hemmelige våben til eksamen) -->
+<nav class="bottom-nav d-lg-none" aria-label="Mobilmenu">
+  <a href="#home" class="bottom-btn active">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+      <polyline points="9 22 9 12 15 12 15 22"></polyline>
+    </svg>
+    <span data-i18n="nav.home">Forside</span>
+  </a>
+
+  <a href="#about" class="bottom-btn">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+      <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+      <line x1="6" y1="1" x2="6" y2="4"></line>
+      <line x1="10" y1="1" x2="10" y2="4"></line>
+      <line x1="14" y1="1" x2="14" y2="4"></line>
+    </svg>
+    <span data-i18n="nav.about">Om Os</span>
+  </a>
+
+  <a href="#menu" class="bottom-btn">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+    </svg>
+    <span data-i18n="nav.menu">Menu</span>
+  </a>
+
+  <button type="button" class="bottom-btn" data-bs-toggle="modal" data-bs-target="#catPopup">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 17h18"></path>
+      <path d="M5 17a7 7 0 0 1 14 0"></path>
+      <line x1="12" y1="7" x2="12" y2="10"></line>
+      <line x1="10" y1="7" x2="14" y2="7"></line>
+    </svg>
+    <span data-i18n="nav.catering">Catering</span>
+  </button>
+
+  <a href="#location" class="bottom-btn">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+      <circle cx="12" cy="10" r="3"></circle>
+    </svg>
+    <span data-i18n="nav.location">Find Os</span>
+  </a>
+</nav>
+
+<!-- bestil bord pop-up vindue -->
+<div class="modal fade" id="bookPopup" tabindex="-1" aria-labelledby="bookPopupTitle" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable modal-fullscreen-sm-down">
+    <div class="modal-content cat-popup-box">
+
+      <div class="modal-header cat-popup-top">
+        <div>
+          <p class="mini-title mb-1" data-i18n="book.eyebrow">Sankt Peders Stræde 35</p>
+          <h2 class="modal-title sub-title fw-bold mb-0" id="bookPopupTitle" data-i18n="book.title">
+            Bestil Bord hos Gudrun Goodies
+          </h2>
+        </div>
+        <button type="button" class="close-x" data-bs-dismiss="modal" aria-label="Luk vindue">&times;</button>
+      </div>
+
+      <div class="modal-body cat-popup-body p-3 p-md-4 p-lg-5">
+        <p class="main-text mid-text mb-4" data-i18n="book.subtitle">
+          Reserver et hyggeligt bord til brunch, frokost eller eftermiddagskaffe. Vi har åbent man–tors 09–18, fre–lør 09–19 og søn 09–16.
+        </p>
+
+        <div id="bookAlert" class="alert cat-ok-alert d-none mb-4" role="status" data-i18n="book.success">
+          Tak for din bordbestilling! Vi glæder os til at tage imod jer i Sankt Peders Stræde 35.
+        </div>
+
+        <form id="bookForm" class="row g-3">
+          <div class="col-md-6">
+            <label for="bookName" class="form-label fw-bold" data-i18n="book.name">Dit navn *</label>
+            <input type="text" class="form-control my-input" id="bookName" name="name" required>
+          </div>
+
+          <div class="col-md-6">
+            <label for="bookPhone" class="form-label fw-bold" data-i18n="book.phone">Telefon *</label>
+            <input type="tel" class="form-control my-input" id="bookPhone" name="phone" required>
+          </div>
+
+          <div class="col-md-6">
+            <label for="bookEmail" class="form-label fw-bold" data-i18n="book.email">E-mail *</label>
+            <input type="email" class="form-control my-input" id="bookEmail" name="email" required>
+          </div>
+
+          <div class="col-md-6">
+            <label for="bookGuests" class="form-label fw-bold" data-i18n="book.guests">Antal gæster *</label>
+            <select class="form-select my-input" id="bookGuests" name="guests">
+              <option value="1">1</option>
+              <option value="2" selected>2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+              <option value="7+">7+</option>
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <label for="bookDate" class="form-label fw-bold" data-i18n="book.date">Dato *</label>
+            <input type="date" class="form-control my-input" id="bookDate" name="date" required>
+          </div>
+
+          <div class="col-md-6">
+            <label for="bookTime" class="form-label fw-bold" data-i18n="book.time">Tidspunkt *</label>
+            <select class="form-select my-input" id="bookTime" name="time">
+              <option value="09:30">09:30</option>
+              <option value="10:30">10:30</option>
+              <option value="11:30" selected>11:30</option>
+              <option value="12:30">12:30</option>
+              <option value="13:30">13:30</option>
+              <option value="14:30">14:30</option>
+              <option value="15:30">15:30</option>
+              <option value="16:30">16:30</option>
+            </select>
+          </div>
+
+          <div class="col-12">
+            <label for="bookNotes" class="form-label fw-bold" data-i18n="book.notes">Særlige ønsker eller allergier (valgfri)</label>
+            <textarea class="form-control my-input" id="bookNotes" name="notes" rows="2"></textarea>
+          </div>
+
+          <div class="col-12 text-center pt-2 hero-btns">
+            <button type="submit" class="btn btn-blue btn-lg px-5" data-i18n="book.submit">Bekræft Bordbestilling</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- luk-knap i bunden på mobil -->
+      <div class="modal-footer cat-popup-bottom d-sm-none">
+        <button type="button" class="btn btn-dark-outline w-100" data-bs-dismiss="modal" data-i18n="catPage.closeModal">
+          Luk vindue
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- catering pop-up vindue (rip catering.html, du vil blive savnet) -->
+<div class="modal fade" id="catPopup" tabindex="-1" aria-labelledby="catPopupTitle" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable modal-fullscreen-sm-down">
+    <div class="modal-content cat-popup-box">
+
+      <div class="modal-header cat-popup-top">
+        <div>
+          <p class="mini-title mb-1" data-i18n="catPage.eyebrow">Catering · København</p>
+          <h2 class="modal-title sub-title fw-bold mb-0" id="catPopupTitle" data-i18n="catPage.modalTitle">
+            Catering &amp; Selskabsmenuer
+          </h2>
+        </div>
+        <button type="button" class="close-x" data-bs-dismiss="modal" aria-label="Luk vindue">&times;</button>
+      </div>
+
+      <div class="modal-body cat-popup-body p-3 p-md-4 p-lg-5" id="catBody">
+
+        <div class="row align-items-center g-4 mb-5">
+          <div class="col-lg-6">
+            <h3 class="sec-title fs-2 mb-3" data-i18n="catPage.title">
+              Islandsk gæstfrihed til dit selskab eller firmaarrangement
+            </h3>
+            <p class="main-text mid-text mb-4" data-i18n="catPage.lead">
+              Vi leverer frisklavet brunch, sandwichfade, varme supper og hjemmebagte islandske kager til møder, receptioner og private fester – altid med veganske og glutenfri muligheder.
+            </p>
+            <div class="hero-btns">
+              <button type="button" class="btn btn-blue go-to-form" data-i18n="catPage.ctaInquiry">
+                Send Forespørgsel
+              </button>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <img
+                    src="companypic.jpg"
+                    alt="Gudrun Goodies catering og firmaarrangement"
+                    class="img-fluid cafe-pic cat-modal-pic">
+          </div>
+        </div>
+
+        <!-- de 3 cateringpakker -->
+        <div class="mb-5">
+          <div class="text-center mb-4">
+            <p class="mini-title mb-1" data-i18n="catPage.packagesEyebrow">Udvalg &amp; Pakker</p>
+            <h3 class="sub-title fs-3 fw-bold mb-1" data-i18n="catPage.packagesTitle">Vores Cateringpakker</h3>
+            <p class="main-text mid-text mb-0" data-i18n="catPage.packagesSubtitle">
+              Alle pakker kan tilpasses allergier samt veganske og glutenfri ønsker.
+            </p>
+          </div>
+
+          <div class="row g-4 align-items-stretch">
+            <!-- pakke 1 -->
+            <div class="col-lg-4">
+              <article class="pkg-card h-100 p-4 d-flex flex-column">
+                <span class="pkg-tag align-self-start mb-3" data-i18n="catPage.pkg1.min">Min. 10 kuverter</span>
+                <h4 class="sub-title mb-1" data-i18n="catPage.pkg1.title">Islandsk Brunchbuffet</h4>
+                <p class="pkg-price mb-2" data-i18n="catPage.pkg1.price">179 kr. / person</p>
+                <p class="main-text mid-text mb-3" data-i18n="catPage.pkg1.desc">
+                  Perfekt til morgenmøder, fødselsdage og weekendbrunch.
+                </p>
+                <ul class="pkg-list mb-4">
+                  <li data-i18n="catPage.pkg1.item1">Røræg, sprød bacon &amp; friskbagte surdejsboller</li>
+                  <li data-i18n="catPage.pkg1.item2">Islandsk rugbrød med hjemmelavet rejesalat</li>
+                  <li data-i18n="catPage.pkg1.item3">Udvalg af oste, smør &amp; frisk sæsonfrugt</li>
+                  <li data-i18n="catPage.pkg1.item4">Skyrkage &amp; islandske pandekager med rabarbersyltetøj</li>
+                </ul>
+                <button type="button" class="btn btn-blue mt-auto pick-pkg-btn" data-pkg="brunch" data-i18n="catPage.selectPkg">
+                  Forespørg på pakke
+                </button>
+              </article>
+            </div>
+
+            <!-- pakke 2 -->
+            <div class="col-lg-4">
+              <article class="pkg-card h-100 p-4 d-flex flex-column">
+                <span class="pkg-tag align-self-start mb-3" data-i18n="catPage.pkg2.min">Min. 8 kuverter</span>
+                <h4 class="sub-title mb-1" data-i18n="catPage.pkg2.title">Frokost &amp; Sandwichfade</h4>
+                <p class="pkg-price mb-2" data-i18n="catPage.pkg2.price">129 kr. / person</p>
+                <p class="main-text mid-text mb-3" data-i18n="catPage.pkg2.desc">
+                  Ideelt til firmafrokost, workshops og frokostmøder.
+                </p>
+                <ul class="pkg-list mb-4">
+                  <li data-i18n="catPage.pkg2.item1">Assorterede sandwiches (rejesalat, laks, kylling/pesto, serrano)</li>
+                  <li data-i18n="catPage.pkg2.item2">Veganske &amp; glutenfri sandwichvarianter efter behov</li>
+                  <li data-i18n="catPage.pkg2.item3">Mulighed for tilkøb af islandsk lammesuppe eller græskarsuppe</li>
+                  <li data-i18n="catPage.pkg2.item4">Anrettet pænt på fade klar til servering</li>
+                </ul>
+                <button type="button" class="btn btn-blue mt-auto pick-pkg-btn" data-pkg="lunch" data-i18n="catPage.selectPkg">
+                  Forespørg på pakke
+                </button>
+              </article>
+            </div>
+
+            <!-- pakke 3 (den gode med klejnerne) -->
+            <div class="col-lg-4">
+              <article class="pkg-card h-100 p-4 d-flex flex-column">
+                <span class="pkg-tag align-self-start mb-3" data-i18n="catPage.pkg3.min">Min. 10 kuverter</span>
+                <h4 class="sub-title mb-1" data-i18n="catPage.pkg3.title">Islandsk Kagebord &amp; Kaffe</h4>
+                <p class="pkg-price mb-2" data-i18n="catPage.pkg3.price">95 kr. / person</p>
+                <p class="main-text mid-text mb-3" data-i18n="catPage.pkg3.desc">
+                  Til eftermiddagsreceptioner, fejringer og kaffepauser.
+                </p>
+                <ul class="pkg-list mb-4">
+                  <li data-i18n="catPage.pkg3.item1">Friskbagte islandske klejner (kleina) med kardemomme</li>
+                  <li data-i18n="catPage.pkg3.item2">Cremet skyrkage &amp; vegansk rabarber-crumble</li>
+                  <li data-i18n="catPage.pkg3.item3">Assorterede hjemmebagte cookies</li>
+                  <li data-i18n="catPage.pkg3.item4">Mulighed for termokander med friskbrygget kaffe &amp; te</li>
+                </ul>
+                <button type="button" class="btn btn-blue mt-auto pick-pkg-btn" data-pkg="cake" data-i18n="catPage.selectPkg">
+                  Forespørg på pakke
+                </button>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 trin -->
+        <div class="row g-3 mb-5">
+          <div class="col-md-4">
+            <div class="step-box h-100 p-3 text-center">
+              <span class="step-num mb-2">1</span>
+              <h4 class="fs-5 fw-bold mb-1" data-i18n="catPage.step1.title">Send dine ønsker</h4>
+              <p class="small mb-0" data-i18n="catPage.step1.desc">
+                Udfyld formularen herunder med dato, antal gæster og eventuelle kosthensyn.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="step-box h-100 p-3 text-center">
+              <span class="step-num mb-2">2</span>
+              <h4 class="fs-5 fw-bold mb-1" data-i18n="catPage.step2.title">Vi bekræfter menuen</h4>
+              <p class="small mb-0" data-i18n="catPage.step2.desc">
+                Vi vender hurtigt tilbage med et uforpligtende tilbud – bestil gerne senest 48 timer før.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="step-box h-100 p-3 text-center">
+              <span class="step-num mb-2">3</span>
+              <h4 class="fs-5 fw-bold mb-1" data-i18n="catPage.step3.title">Afhentning eller levering</h4>
+              <p class="small mb-0" data-i18n="catPage.step3.desc">
+                Hent maden i Sankt Peders Stræde 35 eller få leveret direkte til døren i København.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- formular (husk required så folk ikke sender tomme felter) -->
+        <div id="catFormSec" class="cat-form-box p-4 p-md-5">
+          <div class="text-center mb-4">
+            <p class="mini-title mb-1" data-i18n="catPage.formEyebrow">Uforpligtende Tilbud</p>
+            <h3 class="sub-title fs-3 fw-bold mb-2" data-i18n="catPage.formTitle">Send en cateringforespørgsel</h3>
+            <p class="main-text mid-text mb-0" data-i18n="catPage.formSubtitle">
+              Har du spørgsmål? Ring også gerne på +45 23 43 46 64 eller skriv til gudrun66@gmail.com.
+            </p>
+          </div>
+
+          <div id="catAlert" class="alert cat-ok-alert d-none mb-4" role="status" data-i18n="catPage.formSuccess">
+            Tak for din forespørgsel! Vi vender tilbage hurtigst muligt med et tilbud.
+          </div>
+
+          <form id="catForm" class="row g-3">
+            <div class="col-md-6">
+              <label for="nameInput" class="form-label fw-bold" data-i18n="catPage.form.name">Navn / Firma *</label>
+              <input type="text" class="form-control my-input" id="nameInput" name="name" required>
+            </div>
+
+            <div class="col-md-6">
+              <label for="emailInput" class="form-label fw-bold" data-i18n="catPage.form.email">E-mail *</label>
+              <input type="email" class="form-control my-input" id="emailInput" name="email" required>
+            </div>
+
+            <div class="col-md-6">
+              <label for="phoneInput" class="form-label fw-bold" data-i18n="catPage.form.phone">Telefon *</label>
+              <input type="tel" class="form-control my-input" id="phoneInput" name="phone" required>
+            </div>
+
+            <div class="col-md-6">
+              <label for="dateInput" class="form-label fw-bold" data-i18n="catPage.form.date">Dato for arrangement *</label>
+              <input type="date" class="form-control my-input" id="dateInput" name="date" required>
+            </div>
+
+            <div class="col-md-6">
+              <label for="guestsInput" class="form-label fw-bold" data-i18n="catPage.form.guests">Antal personer *</label>
+              <input type="number" class="form-control my-input" id="guestsInput" name="guests" min="6" value="12" required>
+            </div>
+
+            <div class="col-md-6">
+              <label for="pkgSelect" class="form-label fw-bold" data-i18n="catPage.form.package">Ønsket pakke</label>
+              <select class="form-select my-input" id="pkgSelect" name="package">
+                <option value="brunch" data-i18n="catPage.pkg1.title">Islandsk Brunchbuffet</option>
+                <option value="lunch" data-i18n="catPage.pkg2.title">Frokost &amp; Sandwichfade</option>
+                <option value="cake" data-i18n="catPage.pkg3.title">Islandsk Kagebord &amp; Kaffe</option>
+                <option value="custom" data-i18n="catPage.form.customOpt">Skræddersyet løsning</option>
+              </select>
+            </div>
+
+            <div class="col-12">
+              <label for="msgInput" class="form-label fw-bold" data-i18n="catPage.form.notes">Bemærkninger, allergier eller leveringsadresse</label>
+              <textarea class="form-control my-input" id="msgInput" name="message" rows="3"></textarea>
+            </div>
+
+            <div class="col-12 text-center pt-2 hero-btns">
+              <button type="submit" class="btn btn-blue btn-lg px-5" data-i18n="catPage.form.submit">Send Forespørgsel</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- luk-knap i bunden på mobil -->
+      <div class="modal-footer cat-popup-bottom d-sm-none">
+        <button type="button" class="btn btn-dark-outline w-100" data-bs-dismiss="modal" data-i18n="catPage.closeModal">
+          Luk vindue
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- popup til menukort -->
+<div id="imgPopup" class="img-popup" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="popupText">
+  <button type="button" class="popup-close" id="closeImgPopup" aria-label="Luk">&times;</button>
+
+  <button type="button" class="popup-arrow popup-prev" id="prevImgBtn" aria-label="Forrige menukort">
+    &#10094;
+  </button>
+
+  <div class="popup-center">
+    <img id="popupImg" src="" alt="" class="popup-pic">
+    <div class="popup-bar">
+      <span id="popupText" class="popup-txt"></span>
+      <span id="popupCount" class="popup-count">1 / 3</span>
+    </div>
+  </div>
+
+  <button type="button" class="popup-arrow popup-next" id="nextImgBtn" aria-label="Næste menukort">
+    &#10095;
+  </button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script src="script.js?v=6"></script>
+</body>
+</html>
